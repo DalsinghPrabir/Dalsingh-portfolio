@@ -1,163 +1,576 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title> Dalsingh Prabir Ray | .NET Lead</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-<script>
- tailwind.config = {
-  theme: {
-    extend: {
-      colors: {
-        primary: '#020617',
-        secondary: '#0f172a',
-        accent: '#38bdf8',
-        highlight: '#22c55e'
-      }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dalsingh Prabir Ray | Lead .NET Full Stack Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            primary: '#020617',
+            secondary: '#0f172a',
+            accent: '#38bdf8',
+            indigoAccent: '#818cf8',
+            highlight: '#22c55e',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #020617;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.12) 0px, transparent 45%),
+        radial-gradient(at 100% 10%, rgba(129, 140, 248, 0.10) 0px, transparent 45%);
     }
-  }
- }
-</script>
+
+    .glass {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 55%, #22c55e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .timeline-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+
+    .timeline-item.open .timeline-content {
+      max-height: 500px;
+      opacity: 1;
+    }
+
+    .timeline-item.open .chevron-icon {
+      transform: rotate(180deg);
+    }
+  </style>
 </head>
-<body class="bg-primary text-white font-sans">
-<!-- TECH STACK BANNER -->
+<body class="text-slate-100 font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200">
 
+  <!-- STICKY NAVIGATION -->
+  <header class="fixed top-0 inset-x-0 z-50 glass border-b border-slate-800/80">
+    <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="font-mono text-sm sm:text-base font-semibold tracking-tight text-white flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-highlight animate-pulse"></span>
+        <span>Dalsingh<span class="text-accent">.dev</span></span>
+      </a>
 
-<!-- HERO -->
-<section class="min-h-screen flex flex-col items-center justify-center text-center px-6">
-<img src="https://raw.githubusercontent.com/DalsinghPrabir/Dalsingh-portfolio/main/profilepic.jpeg" alt="Prabir Ray" class="w-40 h-40 rounded-full border-4 border-accent mb-6 shadow-lg"/>
-<h1 class="text-4xl font-bold mb-2">Dalsingh Prabir Ray</h1>
-<h2 class="text-2xl text-accent mb-4">Lead .NET Full Stack Developer</h2>
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#about" class="hover:text-accent transition-colors">About</a>
+        <a href="#skills" class="hover:text-accent transition-colors">Skills</a>
+        <a href="#experience" class="hover:text-accent transition-colors">Experience</a>
+        <a href="#ai-work" class="hover:text-accent transition-colors">AI & GenAI</a>
+        <a href="#awards" class="hover:text-accent transition-colors">Awards</a>
+        <a href="#contact" class="px-4 py-2 rounded-lg bg-sky-500/15 text-accent border border-sky-500/30 hover:bg-sky-500/25 transition-all">
+          Contact
+        </a>
+      </div>
 
-<div class="flex gap-4 mt-6">
-<a href="#contact" class="bg-accent px-6 py-3 rounded font-semibold">Contact Me</a>
-<a href="https://drive.google.com/file/d/1ByqmZI1aXo_f_Sy-vUdRoXUVsGFv71Cd/view?usp=sharing" class="border border-gray-600 px-6 py-3 rounded">Download Resume</a>
-<a href="https://github.com/DalsinghPrabir" target="_blank" class="px-8 py-3.5 rounded-full glass-card hover:bg-white/10 text-white font-semibold text-lg transition-all border border-gray-600 flex ite[...]
-    <i class="fab fa-github"></i> GitHub
-</a>
-<a href="https://www.linkedin.com/in/dalsingh-prabir-ray-88a14967/" target="_blank" class="px-8 py-3.5 rounded-full glass-card hover:bg-white/10 text-white font-semibold text-lg transition-all border [...]
-    <i class="fab fa-linkedin"></i> LinkedIn
-</a>
-</div>
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden text-slate-300 hover:text-white p-2">
+        <i class="fas fa-bars text-xl"></i>
+      </button>
+    </nav>
 
- 
-<p class="mt-6 text-gray-300">
-As a Lead Software Engineer, I specialize in architecting scalable enterprise systems, driving delivery velocity, and building next-generation AI and automation workflows. 
-Throughout my career at top-tier IT MNCs, I have partnered with US and European stakeholders across Banking, Finance, Healthcare, IoT, and Manufacturing to translate complex business needs into resilient, high-performance software.
-  
-Currently, I focus heavily on the intersection of enterprise architecture, modern GenAI, and system reliability—ensuring that intelligent applications are both production-ready and highly optimized.</p>
-<div class="max-w-3xl text-left text-gray-300 mt-6">
-<ul class="list-disc pl-6 space-y-2">
-<li>I specialize in crafting scalable back-end APIs and modern front-end UIs that support large volumes of transactional data.</li>
-<li>I've worked extensively with Agile teams, contributed to architecture decisions, and facilitated collaboration between developers, QA, DevOps, and business stakeholders.</li>
-<li>Skilled at cultivating positive relationships with teams and clients and at presenting technical and abstract concepts concisely.</li>
-<li>Experience designing and developing applications across multiple domains — Banking & Financial Services, Healthcare, IoT, and Manufacturing.</li>
-<li>Proficient in building RESTful Web APIs, implementing Entity Framework Core, LINQ, and asynchronous programming for optimized back-end performance.</li>
-<li>Experienced integrating OpenAI GPT-based LLMs into application workflows to deliver intelligent, real-time auto-suggestions.</li>
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 pt-2 border-t border-slate-800 bg-secondary/95 space-y-2 text-sm">
+      <a href="#about" class="block py-2 text-slate-300 hover:text-accent">About</a>
+      <a href="#skills" class="block py-2 text-slate-300 hover:text-accent">Skills</a>
+      <a href="#experience" class="block py-2 text-slate-300 hover:text-accent">Experience</a>
+      <a href="#ai-work" class="block py-2 text-slate-300 hover:text-accent">AI & GenAI</a>
+      <a href="#awards" class="block py-2 text-slate-300 hover:text-accent">Awards</a>
+      <a href="#contact" class="block py-2 text-accent font-semibold">Contact</a>
+    </div>
+  </header>
 
-</ul>
+  <main id="top" class="pt-24">
 
- <ul>
-  <li>𝐋𝐞𝐚𝐝𝐞𝐫𝐬𝐡𝐢𝐩 𝐏𝐡𝐢𝐥𝐨𝐬𝐨𝐩𝐡𝐲:  I approach engineering leadership with four core values: being Confident, Committed, Consistent, and Caring.
-  
-   am deeply invested in enabling technology to solve complex problems, while simultaneously empowering and challenging my team members to expand their technical capabilities and push boundaries.</li>
- </ul>
-</div>
+    <!-- HERO SECTION -->
+    <section class="min-h-[88vh] flex items-center px-6 py-12">
+      <div class="max-w-5xl mx-auto text-center">
+        <!-- Avatar with Gradient Ring -->
+        <div class="relative inline-block mb-6">
+          <div class="absolute -inset-1 rounded-full bg-gradient-to-tr from-sky-400 via-indigo-400 to-emerald-400 blur opacity-60"></div>
+          <img
+            src="https://raw.githubusercontent.com/DalsinghPrabir/Dalsingh-portfolio/main/profilepic.jpeg"
+            alt="Dalsingh Prabir Ray"
+            onerror="this.src='https://ui-avatars.com/api/?name=Dalsingh+Prabir+Ray&background=0f172a&color=38bdf8&size=256'"
+            class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full object-cover border-2 border-slate-900 shadow-2xl"
+          />
+        </div>
 
-</section>
+        <!-- Status Badge -->
+        <div class="mb-4">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono bg-sky-500/10 text-sky-300 border border-sky-500/25">
+            <i class="fas fa-layer-group"></i> Enterprise Architecture &bull; .NET Core &bull; GenAI & Automation
+          </span>
+        </div>
 
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-3">
+          Dalsingh Prabir Ray
+        </h1>
+        <h2 class="text-xl sm:text-3xl font-bold gradient-text mb-6">
+          Lead .NET Full Stack Developer
+        </h2>
 
+        <p class="max-w-3xl mx-auto text-slate-300 text-base sm:text-lg leading-relaxed mb-8">
+          Architecting scalable enterprise systems, accelerating delivery velocity, and building production-ready
+          <span class="text-white font-medium">AI &amp; automation workflows</span>. Partnering with US and European stakeholders across
+          Banking, Finance, Healthcare, IoT, and Manufacturing.
+        </p>
 
-<!-- CORE COMPETENCIES -->
-<section class="py-16 px-6">
-<div class="max-w-6xl mx-auto">
-<h2 class="text-3xl font-bold mb-6 text-accent">Core Competencies & Technologies</h2>
-<div class="grid md:grid-cols-2 gap-8 text-gray-300">
-<div>
-<h3 class="text-xl font-semibold mb-2">Backend</h3>
-<ul class="list-disc pl-6 space-y-1">
-<li>.NET Core, ASP.NET MVC, Web API, Entity Framework, C#, LINQ, Python, Fast API </li>
-</ul>
-<h3 class="text-xl font-semibold mt-4 mb-2">Database</h3>
-<ul class="list-disc pl-6 space-y-1">
-<li>SQL Server, Stored Procedures, Performance Tuning</li>
-</ul>
-<h3 class="text-xl font-semibold mt-4 mb-2">Frontend</h3>
-<ul class="list-disc pl-6 space-y-1">
-<li>Angular, JavaScript, TypeScript, jQuery, HTML, CSS</li>
-</ul>
-</div>
-<div>
-<h3 class="text-xl font-semibold mb-2">Cloud & DevOps</h3>
-<ul class="list-disc pl-6 space-y-1">
-<li>Microsoft Azure (Functions, Logic Apps, App Insights), Azure DevOps, CI/CD, Jenkins</li>
-</ul>
-<h3 class="text-xl font-semibold mt-4 mb-2">Architecture & Security</h3>
-<ul class="list-disc pl-6 space-y-1">
-<li>Microservices Architecture, RESTful API Design, JWT Authentication</li>
-</ul>
-<h3 class="text-xl font-semibold mt-4 mb-2">Process & People</h3>
-<ul class="list-disc pl-6 space-y-1">
-<li>Agile & Scrum, Sprint Planning, Code Reviews, Technical Documentation, Developer Mentorship, Technical Hiring</li>
-</ul>
-<h3 class="text-xl font-semibold mt-4 mb-2">Tools</h3>
-<ul class="list-disc pl-6 space-y-1">
-<li>GIT, Bitbucket, Postman, Fiddler, JIRA, Slack, Confluence, GitHub Copilot</li>
-</ul>
-</div>
-</div>
-</div>
-</section>
+        <!-- Primary Action Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-10">
+          <a href="#contact" class="px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-slate-950 font-semibold shadow-lg shadow-sky-500/20 transition-all flex items-center gap-2">
+            <i class="fas fa-paper-plane"></i> Contact Me
+          </a>
+          <a href="https://drive.google.com/file/d/1ByqmZI1aXo_f_Sy-vUdRoXUVsGFv71Cd/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl glass hover:bg-white/10 text-white font-semibold transition-all flex items-center gap-2">
+            <i class="fas fa-file-arrow-down text-accent"></i> Download Resume
+          </a>
+          <a href="https://github.com/DalsinghPrabir" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl glass hover:bg-white/10 text-slate-200 hover:text-white font-medium transition-all flex items-center gap-2">
+            <i class="fab fa-github text-lg"></i> GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/dalsingh-prabir-ray-88a14967/" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl glass hover:bg-white/10 text-slate-200 hover:text-white font-medium transition-all flex items-center gap-2">
+            <i class="fab fa-linkedin text-lg text-sky-400"></i> LinkedIn
+          </a>
+        </div>
 
+        <!-- Domain Pills -->
+        <div class="flex flex-wrap justify-center gap-2 text-xs font-mono text-slate-400">
+          <span class="px-3 py-1 rounded-md bg-slate-900/80 border border-slate-800">Banking &amp; Finance</span>
+          <span class="px-3 py-1 rounded-md bg-slate-900/80 border border-slate-800">Healthcare (FHIR)</span>
+          <span class="px-3 py-1 rounded-md bg-slate-900/80 border border-slate-800">IoT</span>
+          <span class="px-3 py-1 rounded-md bg-slate-900/80 border border-slate-800">Manufacturing</span>
+        </div>
+      </div>
+    </section>
 
+    <!-- IMPACT METRICS -->
+    <section class="py-10 px-6">
+      <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+        <div class="glass rounded-2xl p-6 text-center hover:border-sky-500/40 transition-colors">
+          <p class="text-3xl sm:text-4xl font-extrabold text-highlight">50%</p>
+          <p class="text-sm text-slate-300 mt-1 font-medium">Performance Boost</p>
+        </div>
+        <div class="glass rounded-2xl p-6 text-center hover:border-sky-500/40 transition-colors">
+          <p class="text-3xl sm:text-4xl font-extrabold text-accent">75%</p>
+          <p class="text-sm text-slate-300 mt-1 font-medium">AI &amp; Process Automation</p>
+        </div>
+        <div class="glass rounded-2xl p-6 text-center hover:border-sky-500/40 transition-colors">
+          <p class="text-3xl sm:text-4xl font-extrabold text-indigoAccent">100%</p>
+          <p class="text-sm text-slate-300 mt-1 font-medium">On-Time Delivery</p>
+        </div>
+        <div class="glass rounded-2xl p-6 text-center hover:border-sky-500/40 transition-colors">
+          <p class="text-3xl sm:text-4xl font-extrabold text-emerald-400">35%</p>
+          <p class="text-sm text-slate-300 mt-1 font-medium">Fewer Regression Defects</p>
+        </div>
+      </div>
+    </section>
 
-<!-- IMPACT -->
-<section class="py-16 px-6">
-<div class="max-w-6xl mx-auto grid md:grid-cols-4 gap-6 text-center">
-<div><h3 class="text-3xl font-bold text-highlight">50%</h3><p>Performance Boost</p></div>
-<div><h3 class="text-3xl font-bold text-highlight">75%</h3><p>Automation</p></div>
-<div><h3 class="text-3xl font-bold text-highlight">100%</h3><p>Delivery</p></div>
-</div>
-</section>
+    <!-- ABOUT & LEADERSHIP PHILOSOPHY -->
+    <section id="about" class="py-20 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-10">
+          <p class="font-mono text-xs uppercase tracking-widest text-accent mb-2">Profile</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">Engineering Focus &amp; Leadership</h2>
+        </div>
 
+        <div class="grid lg:grid-cols-3 gap-6">
+          <!-- Highlights Card -->
+          <div class="lg:col-span-2 glass rounded-2xl p-7 space-y-4">
+            <h3 class="text-lg font-semibold text-white flex items-center gap-2">
+              <i class="fas fa-compass text-accent"></i> What I Bring to the Table
+            </h3>
+            <ul class="space-y-3 text-slate-300 text-sm sm:text-base">
+              <li class="flex items-start gap-3">
+                <i class="fas fa-check-circle text-highlight mt-1 shrink-0"></i>
+                <span>Craft scalable back-end APIs and modern front-end UIs supporting high-volume transactional workloads.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fas fa-check-circle text-highlight mt-1 shrink-0"></i>
+                <span>Drive architecture decisions across Agile teams, bridging developers, QA, DevOps, and global business stakeholders.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fas fa-check-circle text-highlight mt-1 shrink-0"></i>
+                <span>Deep expertise in RESTful Web APIs, Entity Framework Core, LINQ, and asynchronous programming for low-latency performance.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fas fa-check-circle text-highlight mt-1 shrink-0"></i>
+                <span>Integrate OpenAI GPT-based LLMs and RAG pipelines into enterprise workflows for real-time intelligent assistance.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fas fa-check-circle text-highlight mt-1 shrink-0"></i>
+                <span>Translate complex technical and architectural trade-offs concisely for executive and client audiences.</span>
+              </li>
+            </ul>
+          </div>
 
+          <!-- Leadership Philosophy Card -->
+          <div class="glass rounded-2xl p-7 bg-gradient-to-b from-sky-500/10 to-slate-900/80 border-sky-500/25 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-semibold text-white flex items-center gap-2 mb-3">
+                <i class="fas fa-users-gear text-indigoAccent"></i> Leadership Philosophy
+              </h3>
+              <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                I lead engineering teams through four core values—solving complex technical challenges while empowering developers to expand their capabilities and push boundaries.
+              </p>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-center">
+                  <span class="text-accent font-semibold text-sm">Confident</span>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-center">
+                  <span class="text-indigoAccent font-semibold text-sm">Committed</span>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-center">
+                  <span class="text-emerald-400 font-semibold text-sm">Consistent</span>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-center">
+                  <span class="text-sky-300 font-semibold text-sm">Caring</span>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-slate-400 mt-6 pt-4 border-t border-slate-800">
+              Led 4–6 member cross-functional squads with 100% on-time delivery.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- CORE COMPETENCIES (SKILL CARDS) -->
+    <section id="skills" class="py-20 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-10">
+          <p class="font-mono text-xs uppercase tracking-widest text-accent mb-2">Tech Stack</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">Core Competencies &amp; Technologies</h2>
+        </div>
 
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Backend -->
+          <div class="glass rounded-2xl p-6 hover:border-sky-500/40 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center mb-4">
+              <i class="fas fa-server text-lg"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-3">Backend</h3>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">.NET Core</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">C#</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">ASP.NET MVC</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">Web API</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">Entity Framework</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">LINQ</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">Python</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">FastAPI</span>
+            </div>
+          </div>
 
-<!-- EXPERIENCE -->
-<section class="py-16 px-6">
-<div class="max-w-5xl mx-auto">
-<h2 class="text-3xl font-bold mb-10 text-accent">Work Experience</h2>
-<div class="space-y-8">
-<div class="bg-secondary rounded-xl p-6 shadow-lg border border-slate-700"><div class="flex flex-col md:flex-row md:justify-between md:items-center"><h3 class="text-xl font-bold text-white">Brady Corporation</h3><span class="text-accent font-semibold">Module Lead</span></div><ul class="list-disc pl-6 mt-4 space-y-2 text-gray-300"><li>Led scalable web applications for customized ID solutions.</li><li>Designed high-performance REST APIs.</li><li>Collaborated with global teams.</li><li>Implemented CI/CD reducing release time from 1 hour to 15 minutes.</li><li>Established unit testing reducing regression defects by 35%.</li></ul></div><div class="bg-secondary rounded-xl p-6 shadow-lg border border-slate-700"><div class="flex flex-col md:flex-row md:justify-between md:items-center"><h3 class="text-xl font-bold text-white">Embitel Technologies</h3><span class="text-accent font-semibold">Development Lead</span></div><ul class="list-disc pl-6 mt-4 space-y-2 text-gray-300"><li>Led enterprise application architecture.</li><li>Improved API design and application performance.</li><li>Mentored development team.</li></ul></div><div class="bg-secondary rounded-xl p-6 shadow-lg border border-slate-700"><div class="flex flex-col md:flex-row md:justify-between md:items-center"><h3 class="text-xl font-bold text-white">Allscripts</h3><span class="text-accent font-semibold">Senior Software Engineer</span></div><ul class="list-disc pl-6 mt-4 space-y-2 text-gray-300"><li>Developed healthcare applications using FHIR.</li><li>Built scalable REST APIs.</li><li>Conducted code reviews and mentoring.</li></ul></div><div class="bg-secondary rounded-xl p-6 shadow-lg border border-slate-700"><div class="flex flex-col md:flex-row md:justify-between md:items-center"><h3 class="text-xl font-bold text-white">Cenduit</h3><span class="text-accent font-semibold">Senior Software Engineer</span></div><ul class="list-disc pl-6 mt-4 space-y-2 text-gray-300"><li>Designed enterprise modules.</li><li>Managed build and release cycles.</li></ul></div><div class="bg-secondary rounded-xl p-6 shadow-lg border border-slate-700"><div class="flex flex-col md:flex-row md:justify-between md:items-center"><h3 class="text-xl font-bold text-white">SLK Software</h3><span class="text-accent font-semibold">Software Engineer</span></div><ul class="list-disc pl-6 mt-4 space-y-2 text-gray-300"><li>Developed banking applications.</li><li>Worked across SDLC and production support.</li></ul></div><div class="bg-secondary rounded-xl p-6 shadow-lg border border-slate-700"><div class="flex flex-col md:flex-row md:justify-between md:items-center"><h3 class="text-xl font-bold text-white">Cognizant</h3><span class="text-accent font-semibold">Programmer Analyst</span></div><ul class="list-disc pl-6 mt-4 space-y-2 text-gray-300"><li>Supported production systems.</li><li>Contributed to module design and implementation.</li></ul></div></div></div></section>
-<!-- AI SECTION -->
-<section class="py-16 px-6">
-<div class="max-w-5xl mx-auto">
-<h2 class="text-3xl font-bold mb-6 text-accent">AI & GenAI Work</h2>
-<div class="space-y-6">
-<div class="bg-secondary p-6 rounded">
-<h3 class="text-xl font-semibold">Document AI Classifier</h3>
-<p class="text-gray-300">Built an AI system to classify manufacturing orders using Python and ML, improving efficiency and reducing manual effort.</p>
-</div>
-<div class="bg-secondary p-6 rounded">
-<h3 class="text-xl font-semibold">RAG-based Knowledge Assistant</h3>
-<p class="text-gray-300">Developed a retrieval-augmented generation system to answer enterprise document queries using AI.</p>
-</div>
-</div>
-</div>
-</section>
+          <!-- Frontend -->
+          <div class="glass rounded-2xl p-6 hover:border-indigo-500/40 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center mb-4">
+              <i class="fas fa-code text-lg"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-3">Frontend</h3>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">Angular</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">TypeScript</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">JavaScript</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">HTML5</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">CSS3</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">jQuery</span>
+            </div>
+          </div>
 
-<section class="py-16 px-6"><div class="max-w-5xl mx-auto"><h2 class="text-3xl font-bold mb-8 text-accent">Accomplishments</h2><ul><li>Led 4–6 member teams with 100% on-time delivery.</li><li>15–20% performance improvement.</li><li>75% AI automation.</li><li>20% fewer production bugs.</li></ul></div></section>
-<section class="py-16 px-6"><div class="max-w-5xl mx-auto"><h2 class="text-3xl font-bold mb-8 text-accent">Awards & Recognition</h2><ul><li>SPOT & Team Awards (Brady) : For  timely resolution of production issues and effective collaboration. </li><li>CHEER Awards (Allscripts)-For Building reliable products and delivering business value </li><li>Crew Par Excellence (SLK) :  Fore Revamping Client Website  with New modern framework</li><li>Applaud-de-Accomplice (Cognizant) : For  Effective Support and delivery of Paycost Automation Project</li></ul></div></section>
-<section class="py-16 px-6"><div class="max-w-5xl mx-auto"><h2 class="text-3xl font-bold mb-8 text-accent">Education</h2><p>B.Tech in Computer Science & Engineering, BPUT University</p></div></section>
+          <!-- Cloud & DevOps -->
+          <div class="glass rounded-2xl p-6 hover:border-emerald-500/40 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-4">
+              <i class="fas fa-cloud text-lg"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-3">Cloud &amp; DevOps</h3>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">Azure Functions</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">Logic Apps</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">App Insights</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">Azure DevOps</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">CI/CD</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">Jenkins</span>
+            </div>
+          </div>
 
-<!-- CONTACT -->
-<section id="contact" class="py-16 text-center">
+          <!-- Database -->
+          <div class="glass rounded-2xl p-6 hover:border-amber-500/40 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-4">
+              <i class="fas fa-database text-lg"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-3">Database</h3>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">SQL Server</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">Stored Procedures</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">Performance Tuning</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">Query Optimization</span>
+            </div>
+          </div>
 
-<p>Email: Dalsingh.Ray12@gmail.com</p>
-<p>Phone: +91 9916404598</p>
-</section>
-</body>
-</html>
+          <!-- Architecture & Security -->
+          <div class="glass rounded-2xl p-6 hover:border-purple-500/40 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center mb-4">
+              <i class="fas fa-shield-halved text-lg"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-3">Architecture &amp; Security</h3>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">Microservices</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">RESTful API Design</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">JWT Authentication</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">RAG / GenAI Workflows</span>
+            </div>
+          </div>
+
+          <!-- Process, People & Tools -->
+          <div class="glass rounded-2xl p-6 hover:border-cyan-500/40 transition-all">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center mb-4">
+              <i class="fas fa-toolbox text-lg"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-3">Process &amp; Tools</h3>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">Agile &amp; Scrum</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">Code Reviews</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">Mentorship &amp; Hiring</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">Git / Bitbucket</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">GitHub Copilot</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">Postman / Fiddler</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-slate-200">JIRA / Confluence</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CAREER TIMELINE -->
+    <section id="experience" class="py-20 px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-accent mb-2">Career Progression</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white">Work Experience</h2>
+          </div>
+
+          <!-- Interactive Filters + Expand/Collapse All -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-sky-500 text-slate-950 transition-all">
+              All Roles (6)
+            </button>
+            <button data-filter="lead" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium glass text-slate-300 hover:text-white transition-all">
+              Leadership
+            </button>
+            <button data-filter="engineering" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium glass text-slate-300 hover:text-white transition-all">
+              Engineering
+            </button>
+            <button id="toggle-all-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-mono text-accent hover:bg-sky-500/10 border border-sky-500/25 transition-all ml-1">
+              Expand All
+            </button>
+          </div>
+        </div>
+
+        <!-- Timeline Spine -->
+        <div class="relative pl-6 sm:pl-10 space-y-6 before:content-[''] before:absolute before:left-2 sm:before:left-3.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-sky-400 before:via-indigo-500 before:to-slate-800">
+
+          <!-- 1. Brady Corporation -->
+          <article class="timeline-item open relative" data-category="lead">
+            <span class="absolute -left-[22px] sm:-left-[34px] top-6 w-4 h-4 rounded-full bg-sky-400 ring-4 ring-sky-400/20"></span>
+            <div class="glass rounded-2xl p-6 hover:border-sky-500/40 transition-all">
+              <button type="button" class="timeline-trigger w-full text-left flex items-start justify-between gap-4">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <h3 class="text-xl font-bold text-white">Brady Corporation</h3>
+                    <span class="px-2.5 py-0.5 text-xs font-mono rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Manufacturing &amp; ID Solutions</span>
+                  </div>
+                  <p class="text-accent font-semibold text-sm">Module Lead</p>
+                </div>
+                <i class="fas fa-chevron-down chevron-icon text-slate-400 mt-1 transition-transform duration-300"></i>
+              </button>
+              <div class="timeline-content">
+                <ul class="list-disc pl-5 mt-4 space-y-2 text-slate-300 text-sm sm:text-base">
+                  <li>Led scalable web applications for customized identification solutions.</li>
+                  <li>Designed high-performance REST APIs and collaborated directly with global teams.</li>
+                  <li>Implemented CI/CD pipelines, reducing release time from <span class="text-white font-medium">1 hour to 15 minutes</span>.</li>
+                  <li>Established unit testing practices, reducing regression defects by <span class="text-white font-medium">35%</span>.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Embitel Technologies -->
+          <article class="timeline-item open relative" data-category="lead">
+            <span class="absolute -left-[22px] sm:-left-[34px] top-6 w-4 h-4 rounded-full bg-indigo-400 ring-4 ring-indigo-400/20"></span>
+            <div class="glass rounded-2xl p-6 hover:border-indigo-500/40 transition-all">
+              <button type="button" class="timeline-trigger w-full text-left flex items-start justify-between gap-4">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <h3 class="text-xl font-bold text-white">Embitel Technologies</h3>
+                    <span class="px-2.5 py-0.5 text-xs font-mono rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">Enterprise &amp; IoT</span>
+                  </div>
+                  <p class="text-accent font-semibold text-sm">Development Lead</p>
+                </div>
+                <i class="fas fa-chevron-down chevron-icon text-slate-400 mt-1 transition-transform duration-300"></i>
+              </button>
+              <div class="timeline-content">
+                <ul class="list-disc pl-5 mt-4 space-y-2 text-slate-300 text-sm sm:text-base">
+                  <li>Led enterprise application architecture and technical decision-making.</li>
+                  <li>Improved API design patterns and overall application performance.</li>
+                  <li>Mentored the engineering team on clean architecture and code quality.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Allscripts -->
+          <article class="timeline-item relative" data-category="engineering">
+            <span class="absolute -left-[22px] sm:-left-[34px] top-6 w-4 h-4 rounded-full bg-sky-500/80 ring-4 ring-slate-900"></span>
+            <div class="glass rounded-2xl p-6 hover:border-sky-500/40 transition-all">
+              <button type="button" class="timeline-trigger w-full text-left flex items-start justify-between gap-4">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <h3 class="text-xl font-bold text-white">Allscripts</h3>
+                    <span class="px-2.5 py-0.5 text-xs font-mono rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">Healthcare</span>
+                  </div>
+                  <p class="text-accent font-semibold text-sm">Senior Software Engineer</p>
+                </div>
+                <i class="fas fa-chevron-down chevron-icon text-slate-400 mt-1 transition-transform duration-300"></i>
+              </button>
+              <div class="timeline-content">
+                <ul class="list-disc pl-5 mt-4 space-y-2 text-slate-300 text-sm sm:text-base">
+                  <li>Developed interoperable healthcare applications using <span class="text-white font-medium">FHIR</span> standards.</li>
+                  <li>Built scalable REST APIs for clinical data workflows.</li>
+                  <li>Conducted code reviews and mentored junior engineers.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Cenduit -->
+          <article class="timeline-item relative" data-category="engineering">
+            <span class="absolute -left-[22px] sm:-left-[34px] top-6 w-4 h-4 rounded-full bg-sky-500/60 ring-4 ring-slate-900"></span>
+            <div class="glass rounded-2xl p-6 hover:border-sky-500/40 transition-all">
+              <button type="button" class="timeline-trigger w-full text-left flex items-start justify-between gap-4">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <h3 class="text-xl font-bold text-white">Cenduit</h3>
+                    <span class="px-2.5 py-0.5 text-xs font-mono rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">Life Sciences &amp; Clinical</span>
+                  </div>
+                  <p class="text-accent font-semibold text-sm">Senior Software Engineer</p>
+                </div>
+                <i class="fas fa-chevron-down chevron-icon text-slate-400 mt-1 transition-transform duration-300"></i>
+              </button>
+              <div class="timeline-content">
+                <ul class="list-disc pl-5 mt-4 space-y-2 text-slate-300 text-sm sm:text-base">
+                  <li>Designed and delivered core enterprise application modules.</li>
+                  <li>Managed build and release cycles across environments.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. SLK Software -->
+          <article class="timeline-item relative" data-category="engineering">
+            <span class="absolute -left-[22px] sm:-left-[34px] top-6 w-4 h-4 rounded-full bg-slate-500 ring-4 ring-slate-900"></span>
+            <div class="glass rounded-2xl p-6 hover:border-sky-500/40 transition-all">
+              <button type="button" class="timeline-trigger w-full text-left flex items-start justify-between gap-4">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <h3 class="text-xl font-bold text-white">SLK Software</h3>
+                    <span class="px-2.5 py-0.5 text-xs font-mono rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">Banking &amp; Finance</span>
+                  </div>
+                  <p class="text-accent font-semibold text-sm">Software Engineer</p>
+                </div>
+                <i class="fas fa-chevron-down chevron-icon text-slate-400 mt-1 transition-transform duration-300"></i>
+              </button>
+              <div class="timeline-content">
+                <ul class="list-disc pl-5 mt-4 space-y-2 text-slate-300 text-sm sm:text-base">
+                  <li>Developed enterprise banking applications and modernized client-facing web platforms.</li>
+                  <li>Contributed across the full SDLC and production support operations.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Cognizant -->
+          <article class="timeline-item relative" data-category="engineering">
+            <span class="absolute -left-[22px] sm:-left-[34px] top-6 w-4 h-4 rounded-full bg-slate-600 ring-4 ring-slate-900"></span>
+            <div class="glass rounded-2xl p-6 hover:border-sky-500/40 transition-all">
+              <button type="button" class="timeline-trigger w-full text-left flex items-start justify-between gap-4">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <h3 class="text-xl font-bold text-white">Cognizant</h3>
+                    <span class="px-2.5 py-0.5 text-xs font-mono rounded-full bg-slate-700/80 text-slate-300 border border-slate-600">Enterprise IT</span>
+                  </div>
+                  <p class="text-accent font-semibold text-sm">Programmer Analyst</p>
+                </div>
+                <i class="fas fa-chevron-down chevron-icon text-slate-400 mt-1 transition-transform duration-300"></i>
+              </button>
+              <div class="timeline-content">
+                <ul class="list-disc pl-5 mt-4 space-y-2 text-slate-300 text-sm sm:text-base">
+                  <li>Supported mission-critical production systems and automation initiatives.</li>
+                  <li>Contributed to module design, implementation, and Paycost Automation delivery.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- AI & GENAI PROJECT SHOWCASE -->
+    <section id="ai-work" class="py-20 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-accent mb-2">Innovation</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white">AI &amp; GenAI Showcases</h2>
+          </div>
+          <a href="https://github.com/DalsinghPrabir" target="_blank" rel="noopener noreferrer" class="text-sm text-accent hover:underline inline-flex items-center gap-1.5">
+            Explore repositories on GitHub <i class="fas fa-arrow-up-right-from-square text-xs"></i>
+          </a>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Project 1 -->
+          <div class="relative group rounded-2xl p-[1px] bg-gradient-to-br from-sky-500/40 via-slate-800 to-indigo-500/40">
+            <div class="bg-secondary/95 rounded-2xl p-7 h-full flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center">
+                    <i class="fas fa-file-waveform text-xl"></i>
+                  </span>
+                  <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300">Automation</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Document AI Classifier</h3>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                  Built an intelligent ML-driven pipeline to automatically classify manufacturing orders, accelerating order intake and significantly reducing manual triage effort.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-sky-300">Python</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-sky-300">Machine Learning</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-
