@@ -24,6 +24,21 @@
         },
       },
     };
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === '#') return;
+
+      const targetEl = document.querySelector(targetId);
+      if (targetEl) {
+        e.preventDefault();
+        const navbarHeight = 70;
+        const topPosition = targetEl.getBoundingClientRect().top + window.scrollY - navbarHeight;
+        window.scrollTo({ top: topPosition, behavior: 'smooth' });
+      }
+    });
+  });
   </script>
 
   <style>
